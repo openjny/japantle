@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="意味の近さだけを手がかりに、秘密の日本語単語を当てる毎日のことば遊び。">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#171717">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Japantle｜意味で当てる日本語の単語ゲーム">
+  <meta property="og:description" content="意味の近さだけを手がかりに、秘密の日本語単語を当てる毎日のことば遊び。">
+  <meta name="twitter:card" content="summary">
+  <title>Japantle｜意味で当てる日本語の単語ゲーム</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23171717'/%3E%3Cg fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='14' cy='10' r='5.2'/%3E%3Cpath d='M10.3 13.7 5 19'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&family=M+PLUS+Rounded+1c:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1>
+        <span>Japantle</span>
+        <svg class="icon title-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.5" cy="9.5" r="6.5"/><path d="M9.8 14.2 3 21"/></svg>
+      </h1>
+      <div class="menu-wrap">
+        <button type="button" id="btn-menu" class="hamburger" aria-label="メニュー" aria-expanded="false" aria-controls="menu">
+          <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg>
+        </button>
+        <nav id="menu" class="menu" aria-label="メニュー" hidden>
+          <button type="button" data-action="today">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5M5.5 10v10.5h4.5v-6h4v6h4.5V10"/></svg>今日のお題
+          </button>
+          <button type="button" data-action="free">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9"/></svg>フリー
+          </button>
+          <button type="button" data-action="archive">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>過去のお題
+          </button>
+          <button type="button" data-action="history">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>フリーの履歴
+          </button>
+          <button type="button" data-action="help">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9M12 17.2v.1"/></svg>遊び方
+          </button>
+          <button type="button" data-action="stats">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-5M12 20V9M19 20V4"/></svg>成績
+          </button>
+          <button type="button" data-action="theme">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="fill" d="M12 3a9 9 0 0 1 0 18z"/></svg>テーマ切り替え
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <p id="range-info" class="range-info"></p>
+      <p id="puzzle-label" class="puzzle-label"></p>
+
+      <div id="loading" class="loading" role="status">
+        <p>辞書を読み込み中…</p>
+        <progress id="load-progress" max="100" value="0"></progress>
+      </div>
+
+      <div id="game" hidden>
+        <form id="guess-form" class="guess-box" autocomplete="off">
+          <input id="guess-input" type="text" lang="ja" placeholder="単語を入力…"
+                 autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="推測する単語">
+          <button type="submit" id="btn-guess">推測</button>
+        </form>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <section id="result" class="result" hidden></section>
+
+        <section id="history" class="history" hidden aria-label="これまでの推測">
+          <div class="row head"><span>#</span><span>単語</span><span>類似度</span><span>近さ</span></div>
+          <div id="latest-row"></div>
+          <hr class="sep">
+          <p class="sortline"><button type="button" id="btn-sort">並べ替え</button><span id="sort-label"></span></p>
+          <div id="guess-body"></div>
+        </section>
+
+        <div class="actions">
+          <button type="button" id="btn-hint">ヒント</button>
+          <button type="button" id="btn-giveup">ギブアップ</button>
+          <button type="button" id="btn-new" hidden>新しいお題</button>
+          <button type="button" id="btn-link" hidden>お題のリンクをコピー</button>
+        </div>
+
+        <hr class="rule">
+        <div class="actions modes">
+          <button type="button" data-action="today" data-mode="daily">今日のお題</button>
+          <button type="button" data-action="free" data-mode="free">フリー</button>
+          <button type="button" data-action="archive">過去のお題</button>
+        </div>
+      </div>
+
+      <section id="faq" class="faq">
+        <h3>よくある質問</h3>
+        <details open>
+          <summary><h2>遊び方は？</h2></summary>
+          <div class="answer">
+            <p>目的は、秘密の単語を当てることです。</p>
+            <p>入力は 1 回につき 1 語です。答えとの<strong>意味の近さ</strong>が類似度として表示されます。つづりは関係ありません。</p>
+            <p>近さは、大量の日本語の文章から学習した単語ベクトル（chiVe）で計算しています。「猫」に近いのは「犬」や「飼い主」、「病院」なら「医師」「診療」のように、文章の中で一緒に使われやすい語です。</p>
+            <p>答えに近い上位 1000 語に入ると、「近さ」の列に <strong>N / 1000</strong> と表示されます。数字が大きいほど答えに近く、答え自身が 1000、いちばん近い語が 999 です。</p>
+            <p>推測できる語は、名詞・動詞・形容詞・形容動詞です。動詞と形容詞は基本形（走る、美しい）で入力してください。ひらがな・カタカナ表記も使えます。</p>
+            <p>ヒントは、いま一番近い推測と答えの間にある語を 1 つ出します。何回でも推測できます。がんばってください。</p>
+          </div>
+        </details>
+        <details>
+          <summary><h2>新しいお題はいつ出ますか？</h2></summary>
+          <div class="answer"><p>日本時間の 0 時に切り替わります。</p></div>
+        </details>
+        <details>
+          <summary><h2>過去のお題でも遊べますか？</h2></summary>
+          <div class="answer"><p>遊べます。「過去のお題」から直近 30 日分を選べます。それより前のお題や、リンクで渡したいときは、URL の末尾に <code>?game=番号</code> を付けます。成績には入りません。今日より先のお題は開けません。答えは、遊び終えたお題だけ一覧に出ます。</p></div>
+        </details>
+        <details>
+          <summary><h2>1 日に何度も遊べますか？</h2></summary>
+          <div class="answer"><p>「フリー」を押すたびに、新しいお題が出ます。お題は URL（<code>?free=番号</code>）で決まるので、リンクを渡せば、ほかの人も同じお題で遊べます。遊んだお題はこのブラウザに残り、メニューの「フリーの履歴」からいつでも見返せます。成績には入りません。</p></div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <section class="credits" aria-labelledby="credits-title">
+        <h3 id="credits-title">クレジット</h3>
+        <dl>
+          <dt>作者</dt>
+          <dd>
+            Junya Yamaguchi（<a href="https://openjny.github.io/" target="_blank" rel="noopener">ブログ</a>／<a href="https://github.com/openjny" target="_blank" rel="noopener">GitHub @openjny</a>）。
+            ソースコードは <a href="https://github.com/openjny/japantle" target="_blank" rel="noopener">openjny/japantle</a> で公開しています（MIT）。
+          </dd>
+
+          <dt>着想元</dt>
+          <dd>
+            <a href="https://semantle.com/" target="_blank" rel="noopener">Semantle</a>（David Turner 氏の作品。現在は <a href="https://www.thewordfinder.com/" target="_blank" rel="noopener">The Word Finder</a> が運営）。
+            「意味の近さで秘密の単語を当てる」遊び方と画面の雰囲気は、Semantle から学びました。
+            Japantle の名前も、Semantle にならったものです。
+          </dd>
+
+          <dt>単語ベクトル</dt>
+          <dd>
+            <a href="https://github.com/WorksApplications/chiVe" target="_blank" rel="noopener">chiVe</a> v1.3（mc90）
+            © 2024 <a href="https://www.worksap.co.jp/" target="_blank" rel="noopener">Works Applications Co., Ltd.</a>（Apache-2.0）。
+            論文：<a href="https://www.anlp.jp/proceedings/annual_meeting/2019/pdf_dir/P8-5.pdf" target="_blank" rel="noopener">真鍋ほか 2019</a>。
+            このサイトのベクトルは、chiVe の語彙を絞り込み、次元を減らして作り直したものです。
+          </dd>
+
+          <dt>辞書</dt>
+          <dd>
+            <a href="https://github.com/WorksApplications/Sudachi" target="_blank" rel="noopener">Sudachi</a> /
+            <a href="https://github.com/WorksApplications/SudachiDict" target="_blank" rel="noopener">SudachiDict</a>
+            © Works Applications Co., Ltd.（Apache-2.0）。単語の品詞と表記ゆれの判定に使っています。
+            SudachiDict は <a href="https://clrd.ninjal.ac.jp/unidic/" target="_blank" rel="noopener">UniDic</a>（国立国語研究所）と
+            <a href="https://github.com/neologd/mecab-ipadic-neologd" target="_blank" rel="noopener">mecab-ipadic-NEologd</a> の一部を含みます。
+          </dd>
+
+          <dt>フォント</dt>
+          <dd>
+            <a href="https://fonts.google.com/specimen/Kanit" target="_blank" rel="noopener">Kanit</a>（Cadson Demak）、
+            <a href="https://fonts.google.com/specimen/M+PLUS+Rounded+1c" target="_blank" rel="noopener">M PLUS Rounded 1c</a>（M+ FONTS Project）。
+            いずれも SIL Open Font License 1.1 で、Google Fonts から読み込んでいます。
+          </dd>
+        </dl>
+        <p class="disclaimer">
+          Japantle は個人による非公式のプロジェクトです。Semantle、The Word Finder、Works Applications をはじめ、ここに挙げた方々・団体とは関係がなく、推薦を受けたものでもありません。
+          ライセンスの詳細は <a href="https://github.com/openjny/japantle/blob/main/NOTICE" target="_blank" rel="noopener">NOTICE</a> にあります。
+        </p>
+      </section>
+    </footer>
+  </div>
+
+  <dialog id="dlg-stats">
+    <form method="dialog"><button class="close" aria-label="閉じる">×</button></form>
+    <h2>成績（今日のお題）</h2>
+    <div id="stats-body"></div>
+  </dialog>
+
+  <dialog id="dlg-archive">
+    <form method="dialog"><button class="close" aria-label="閉じる">×</button></form>
+    <h2>過去のお題</h2>
+    <p class="far">直近 30 日分です。遊んだ記録はこのブラウザに残ります。成績には入りません。</p>
+    <div id="archive-body"></div>
+  </dialog>
+
+  <dialog id="dlg-history">
+    <form method="dialog"><button class="close" aria-label="閉じる">×</button></form>
+    <h2>フリーの履歴</h2>
+    <p class="far">このブラウザで遊んだフリーのお題です（新しい順に 50 件まで）。#の番号を押すと、そのお題の続きや結果を見られます。</p>
+    <div id="history-body"></div>
+  </dialog>
+
+  <dialog id="dlg-reveal">
+    <form method="dialog"><button class="close" aria-label="閉じる">×</button></form>
+    <h2 id="reveal-title"></h2>
+    <div id="reveal-body"></div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

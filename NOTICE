@@ -1,0 +1,63 @@
+Japantle
+Copyright (c) 2026 Junya Yamaguchi
+
+Japantle is an unofficial, personal project. It is not affiliated with, or
+endorsed by, Semantle, The Word Finder, Works Applications, or any other party
+named below.
+
+The source code is licensed under the MIT License (see LICENSE). The files in
+data/ are modified derivatives of the third-party data listed below and are
+distributed under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
+
+
+1. chiVe (Japanese word vectors)
+   Version 1.3, mc90 (chive-1.3-mc90_gensim)
+   Copyright (c) 2024 Works Applications Co., Ltd. All rights reserved.
+   Licensed under the Apache License, Version 2.0.
+   https://github.com/WorksApplications/chiVe
+
+   Modifications: data/vectors.bin is derived from the chiVe word vectors. The
+   vocabulary was filtered (parts of speech, character types, frequency), the
+   vectors were normalised, the mean and the top two principal components were
+   removed, the dimensionality was reduced from 300 to 128 with principal
+   component analysis, and the result was re-normalised and quantised to 8-bit
+   integers. The scripts are in build/build.py.
+
+   Reference: Manabe et al., "複数粒度の分割結果に基づく日本語単語分散表現"
+   (Japanese word embeddings based on multi-granularity segmentation
+   results), Proceedings of the 25th Annual Meeting of the Association for
+   Natural Language Processing, 2019.
+   https://www.anlp.jp/proceedings/annual_meeting/2019/pdf_dir/P8-5.pdf
+
+
+2. Sudachi and SudachiDict (morphological analyser and dictionary)
+   Copyright (c) 2017-2023 Works Applications Co., Ltd.
+   Licensed under the Apache License, Version 2.0.
+   https://github.com/WorksApplications/Sudachi
+   https://github.com/WorksApplications/SudachiDict
+
+   Used at build time: the SudachiDict 20240109 lexicon (small and core CSV
+   files), and SudachiPy with the sudachidict_core package.
+
+   SudachiDict includes UniDic (National Institute for Japanese Language and
+   Linguistics) and a part of mecab-ipadic-NEologd.
+   https://clrd.ninjal.ac.jp/unidic/
+   https://github.com/neologd/mecab-ipadic-neologd
+
+   Modifications: data/words.json contains words, their normalised forms and
+   alternative spellings extracted from SudachiDict, selected by part of speech.
+   The scripts are in build/build.py.
+
+
+3. Fonts (not bundled; loaded from Google Fonts at run time)
+   Kanit, Copyright (c) 2015 Cadson Demak. SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/Kanit
+   M PLUS Rounded 1c, Copyright (c) The M+ FONTS Project Authors.
+   SIL Open Font License 1.1.
+   https://fonts.google.com/specimen/M+PLUS+Rounded+1c
+
+
+4. Inspiration
+   Semantle, created by David Turner (https://semantle.com/). The gameplay
+   concept, the visual style and the name of Japantle follow Semantle. No code,
+   text, images or data were taken from it.
