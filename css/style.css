@@ -312,17 +312,7 @@ h1 { display: flex; align-items: center; gap: 8px; font-size: 1.875rem; font-wei
 footer { padding: 28px 0 48px; font-size: 0.8125rem; line-height: 1.6; }
 footer a { color: var(--link); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
-.credits { border-top: 1px solid var(--line); padding-top: 18px; }
-.credits h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
-.credits dl { display: grid; grid-template-columns: 7rem 1fr; gap: 10px 12px; margin: 0; }
-.credits dt { color: var(--muted); font-weight: 600; }
-.credits dd { margin: 0; }
-.credits .disclaimer { margin: 16px 0 0; color: var(--muted); }
-
-@media (max-width: 520px) {
-  .credits dl { grid-template-columns: 1fr; gap: 0; }
-  .credits dd { margin-bottom: 12px; }
-}
+.credits { margin: 0; padding-top: 20px; color: var(--muted); }
 
 /* ダイアログ */
 dialog {
